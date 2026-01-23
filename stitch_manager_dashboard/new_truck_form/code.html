@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Novo Caminhão</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2f20d",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#222210",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Inter", sans-serif;
+    -webkit-tap-highlight-color: transparent
+    }
+/* Custom scrollbar for a cleaner look */
+::-webkit-scrollbar {
+    width: 4px
+    }
+::-webkit-scrollbar-track {
+    background: #232310
+    }
+::-webkit-scrollbar-thumb {
+    background: #343418;
+    border-radius: 10px
+    }
+.form-input:focus {
+    border-color: #f2f20d !important;
+    box-shadow: 0 0 0 1px #f2f20d
+    }
+select {
+    appearance: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA6SXmodxLa64XsUE0rRAYXyY36rOhatA4l9ZRD7gU8MK58Rfy-up54b4LUkbpYtXIhjPBNC6H5LKe8vs0yvA1gXlY5pkWvaQPw7s-soZNwy9F4ca5vbKd-EJYDPd3aXpU7Djx8IWT6o7Ib00T1ZBJdLJdPJS2DGRHHTzjsvq5V-F7kdFbQdG24Pf2RYuyzWjE4vIb8AtXqfHAq4OE1bRgKFujNkT0WjM9znVcpW5NL5PlsSs_8gfZzXbHzOnsgySoMU4zYFpD55Js);
+    background-repeat: no-repeat;
+    background-position: right 15px center
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-[#343418]">
+<button class="text-white flex size-12 shrink-0 items-center justify-center hover:bg-white/5 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Novo Caminhão</h2>
+</header>
+<main class="flex-1 px-4 py-6 space-y-2">
+<!-- TextField: Placa -->
+<div class="flex flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-white text-base font-medium leading-normal pb-2">Placa</p>
+<input autocapitalize="characters" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#686831] bg-[#343418] focus:border-primary h-14 placeholder:text-[#cbcb90] p-[15px] text-base font-normal leading-normal transition-all" placeholder="Ex: ABC-1234" type="text" value=""/>
+</label>
+</div>
+<!-- TextField: Modelo -->
+<div class="flex flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-white text-base font-medium leading-normal pb-2">Modelo</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#686831] bg-[#343418] focus:border-primary h-14 placeholder:text-[#cbcb90] p-[15px] text-base font-normal leading-normal transition-all" placeholder="Ex: Volvo FH 540" type="text" value=""/>
+</label>
+</div>
+<!-- TextField (Dropdown): Tipo -->
+<div class="flex flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-white text-base font-medium leading-normal pb-2">Tipo de Caminhão</p>
+<select class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#686831] bg-[#343418] focus:border-primary h-14 placeholder:text-[#cbcb90] p-[15px] text-base font-normal leading-normal transition-all">
+<option disabled="" selected="" value="">Selecione o tipo</option>
+<option value="toco">Toco (Semi-Pesado)</option>
+<option value="truck">Truck (Pesado)</option>
+<option value="bitrem">Bitrem</option>
+<option value="carreta">Carreta</option>
+</select>
+</label>
+</div>
+<!-- TextField: Capacidade dual -->
+<div class="flex flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-[140px] flex-1">
+<p class="text-white text-base font-medium leading-normal pb-2">Capacidade (Kg)</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#686831] bg-[#343418] focus:border-primary h-14 placeholder:text-[#cbcb90] p-[15px] text-base font-normal leading-normal transition-all" inputmode="decimal" placeholder="0" type="number" value=""/>
+</label>
+<label class="flex flex-col min-w-[140px] flex-1">
+<p class="text-white text-base font-medium leading-normal pb-2">Capacidade (m³)</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#686831] bg-[#343418] focus:border-primary h-14 placeholder:text-[#cbcb90] p-[15px] text-base font-normal leading-normal transition-all" inputmode="decimal" placeholder="0" type="number" value=""/>
+</label>
+</div>
+<!-- New Field: Data da Próxima Revisão -->
+<div class="flex flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-white text-base font-medium leading-normal pb-2">Próxima Revisão</p>
+<div class="relative">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#686831] bg-[#343418] focus:border-primary h-14 placeholder:text-[#cbcb90] p-[15px] text-base font-normal leading-normal transition-all [color-scheme:dark]" type="date"/>
+</div>
+</label>
+</div>
+<!-- New Field: Observações -->
+<div class="flex flex-wrap items-end gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-white text-base font-medium leading-normal pb-2">Observações</p>
+<textarea class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#686831] bg-[#343418] focus:border-primary min-h-[100px] placeholder:text-[#cbcb90] p-[15px] text-base font-normal leading-normal transition-all" placeholder="Informações adicionais sobre o veículo..."></textarea>
+</label>
+</div>
+<!-- Spacer for floating button area -->
+<div class="h-24"></div>
+</main>
+<!-- Fixed Footer Action -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent">
+<button class="w-full h-14 bg-primary rounded-xl text-black font-bold text-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined">save</span>
+                Salvar Caminhão
+            </button>
+</div>
+</div>
+</body></html>

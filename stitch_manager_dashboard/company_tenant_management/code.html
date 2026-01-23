@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Company Tenant Management</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#222210",
+                        "card-dark": "#2C2C16", 
+                        "nav-dark": "#1a1a0c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Custom scrollbar hiding for horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* iOS Safe Area Support */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .pt-safe {
+            padding-top: env(safe-area-inset-top);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display text-gray-900 dark:text-white overflow-x-hidden selection:bg-primary selection:text-black">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-lg border-b border-white/5 pt-safe">
+<div class="flex items-center justify-between px-4 py-3">
+<div>
+<h1 class="text-xl font-bold tracking-tight text-white">Gerenciar Empresas</h1>
+<p class="text-xs text-gray-400">Super Admin • 42 Total</p>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-black transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-size: 24px;">add</span>
+</button>
+</div>
+</header>
+<!-- Search and Filters Area -->
+<div class="px-4 py-4 space-y-4">
+<!-- Search Bar -->
+<label class="relative block group">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</span>
+<input class="block w-full py-3 pl-10 pr-4 text-sm text-white placeholder-gray-500 bg-card-dark border border-white/5 rounded-xl focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all shadow-sm" placeholder="Buscar por nome ou CNPJ..." type="text"/>
+</label>
+<!-- Filter Chips -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-primary text-black text-sm font-semibold transition-transform active:scale-95 shadow-[0_0_10px_rgba(244,244,37,0.2)]">
+                Todos
+            </button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-card-dark border border-white/10 text-gray-300 text-sm font-medium hover:bg-white/5 transition-colors active:scale-95">
+                Ativos
+            </button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-card-dark border border-white/10 text-gray-300 text-sm font-medium hover:bg-white/5 transition-colors active:scale-95">
+                Suspensos
+            </button>
+</div>
+</div>
+<!-- Tenant List -->
+<main class="px-4 pb-24 space-y-4">
+<!-- List Item 1: Active Enterprise -->
+<article class="bg-card-dark rounded-xl p-4 border border-white/5 shadow-lg relative group overflow-hidden">
+<!-- Decorative gradient glow -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-start gap-4 mb-3 relative z-10">
+<div class="relative w-14 h-14 rounded-lg bg-gray-800 shrink-0 overflow-hidden border border-white/10">
+<img alt="Logística Rápida company logo showing a truck icon" class="w-full h-full object-cover opacity-80" data-alt="Company logo placeholder abstract logistics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhH_04JtY61Uut0f3Ponz9kEDIouAh0V4Bu4a7JifESv3DzBZIzsOwAi0-UQsoXAUzVh-2AbuNJp7mU9V8gWdcJ4bJEQBdBS6LkuY8Ks6eYkK5wjVQ9i3-05cVNf5OkBJcwJNVgCHyCGL-cdQjlpP1YvvahS4YylGpnDnM09Lv3cZsQHkH1OZyNWsUa59a_uFOghcj3-Ld2NHawtxWUZhpPlERUsHpHmu2pwb3mrR96kAdolrHCEIZ29S4eyV_3vry0_HhP48seRQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start gap-2">
+<h3 class="text-base font-bold text-white truncate leading-tight">Logística Rápida Ltda.</h3>
+<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                            Enterprise
+                        </span>
+</div>
+<p class="text-sm text-gray-400 mt-1 font-mono tracking-tight">12.345.678/0001-90</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-gray-500" style="font-size: 14px;">group</span>
+<span class="text-xs text-gray-500">24 usuários</span>
+</div>
+</div>
+<button class="text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="h-px w-full bg-white/5 my-3"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<div class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+</div>
+<span class="text-sm font-medium text-gray-200">Ativo</span>
+</div>
+<button class="flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-lg text-sm font-bold shadow-md hover:bg-[#eaea20] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-size: 18px; font-weight: 600;">visibility</span>
+<span>Visualizar como</span>
+</button>
+</div>
+</article>
+<!-- List Item 2: Suspended Standard -->
+<article class="bg-card-dark rounded-xl p-4 border border-white/5 shadow-lg relative group">
+<div class="flex items-start gap-4 mb-3">
+<div class="relative w-14 h-14 rounded-lg bg-gray-800 shrink-0 overflow-hidden border border-white/10 grayscale opacity-70">
+<img alt="Transportes do Sul company logo abstract geometric" class="w-full h-full object-cover" data-alt="Company logo placeholder abstract transport" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeMiATm0lxhh5sqtbFAavktzpyuICsqliEiB3-yhVPNMaH0g-zwejKg5twXfmPPAhr3CbMLejoVuOplKT1qeV1WZff0XWPvSExVPJ2m6jvsNIhSXsZg9JUDgjXPrLQJzAPS_FWqVNDm0jI7aedJMtZTwQu2rhNqWqYgJzYNYgpD1ixKMOwPrtYWaB7H2rngQxVPjqMSbRA8a8sfEC7-tzd6eqltEAVGrVl0piA7UFPj2xWqoSI-B4rK8glpHeIMTBZP6qRpmqpnWY"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start gap-2">
+<h3 class="text-base font-bold text-gray-300 truncate leading-tight">Transportes do Sul S.A.</h3>
+<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-gray-700/50 text-gray-400 border border-white/10">
+                            Standard
+                        </span>
+</div>
+<p class="text-sm text-gray-500 mt-1 font-mono tracking-tight">98.765.432/0001-10</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-gray-600" style="font-size: 14px;">group</span>
+<span class="text-xs text-gray-600">5 usuários</span>
+</div>
+</div>
+<button class="text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="h-px w-full bg-white/5 my-3"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+<span class="text-sm font-medium text-red-400">Suspenso</span>
+</div>
+<button class="flex items-center gap-2 bg-card-dark border border-white/10 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+<span>Visualizar</span>
+</button>
+</div>
+</article>
+<!-- List Item 3: Active Lite -->
+<article class="bg-card-dark rounded-xl p-4 border border-white/5 shadow-lg relative group">
+<div class="absolute -left-10 -bottom-10 w-32 h-32 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-start gap-4 mb-3 relative z-10">
+<div class="relative w-14 h-14 rounded-lg bg-gray-800 shrink-0 overflow-hidden border border-white/10">
+<img alt="BrasFrota company logo dark car interior" class="w-full h-full object-cover opacity-80" data-alt="Company logo placeholder abstract fleet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_8AGonahS7dqVhslAsET92MGfy3___J8bM1lXGdCvt0FSj1DOe__M_u496JZ-PLxb9VvZ0Z1leuCrYuNXEZPpaik0RqppygwOmll3clYTHi5G7_gZnSO8br8f6fL4AkflMZUa60yuvT5wfX3PU_UUFxVPPLBzrmAhyCwy1qKaM2WP0g6UZaOASCbYMbmpUSaqZDO0qG4A-ZbEWDP881agxYB2J0IUeGYOfnYKgLXBMcmLCh50A3a7VQM7Xb9M-lMO8Q87XC9u9XA"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start gap-2">
+<h3 class="text-base font-bold text-white truncate leading-tight">BrasFrota Express</h3>
+<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            Lite
+                        </span>
+</div>
+<p class="text-sm text-gray-400 mt-1 font-mono tracking-tight">45.123.987/0001-22</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-gray-500" style="font-size: 14px;">group</span>
+<span class="text-xs text-gray-500">2 usuários</span>
+</div>
+</div>
+<button class="text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="h-px w-full bg-white/5 my-3"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+<span class="text-sm font-medium text-gray-200">Ativo</span>
+</div>
+<button class="flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-lg text-sm font-bold shadow-md hover:bg-[#eaea20] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-size: 18px; font-weight: 600;">visibility</span>
+<span>Visualizar como</span>
+</button>
+</div>
+</article>
+<!-- List Item 4: Active Enterprise (Another example) -->
+<article class="bg-card-dark rounded-xl p-4 border border-white/5 shadow-lg relative group">
+<div class="flex items-start gap-4 mb-3">
+<div class="relative w-14 h-14 rounded-lg bg-gray-800 shrink-0 overflow-hidden border border-white/10">
+<div class="w-full h-full bg-gradient-to-br from-yellow-900 to-yellow-600 flex items-center justify-center text-white font-bold text-xl" data-alt="Gradient background with letter T">T</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start gap-2">
+<h3 class="text-base font-bold text-white truncate leading-tight">TransNorte Cargo</h3>
+<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                            Enterprise
+                        </span>
+</div>
+<p class="text-sm text-gray-400 mt-1 font-mono tracking-tight">88.222.111/0001-55</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-gray-500" style="font-size: 14px;">group</span>
+<span class="text-xs text-gray-500">115 usuários</span>
+</div>
+</div>
+<button class="text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="h-px w-full bg-white/5 my-3"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+<span class="text-sm font-medium text-gray-200">Ativo</span>
+</div>
+<button class="flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-lg text-sm font-bold shadow-md hover:bg-[#eaea20] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-size: 18px; font-weight: 600;">visibility</span>
+<span>Visualizar como</span>
+</button>
+</div>
+</article>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full bg-nav-dark/95 backdrop-blur-md border-t border-white/10 pb-safe pt-2 px-6 flex justify-between items-center z-40 shadow-[0_-5px_20px_rgba(0,0,0,0.3)]">
+<a class="flex flex-col items-center gap-1 p-2 group" href="#">
+<div class="p-1 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">domain</span>
+</div>
+<span class="text-[10px] font-medium text-primary">Empresas</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 group" href="#">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-gray-300 transition-colors">description</span>
+<span class="text-[10px] font-medium text-gray-500 group-hover:text-gray-300 transition-colors">Logs</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 group" href="#">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-gray-300 transition-colors">settings</span>
+<span class="text-[10px] font-medium text-gray-500 group-hover:text-gray-300 transition-colors">Config</span>
+</a>
+</nav>
+<!-- Floating Shadow overlay for scroll hint -->
+<div class="fixed bottom-[80px] left-0 w-full h-12 bg-gradient-to-t from-background-dark to-transparent pointer-events-none z-30 pb-safe"></div>
+</body></html>

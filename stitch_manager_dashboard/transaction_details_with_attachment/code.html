@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaction Details</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181811", /* Adjusted slightly to match the snippet's specific dark tone for consistency */
+                        "surface-dark": "#23231a",
+                        "expense": "#ff6b6b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #181811; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #393928; 
+            border-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center justify-center">
+<!-- Mobile Container -->
+<div class="relative flex h-full min-h-screen w-full max-w-md flex-col bg-background-light dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2 border-b border-gray-200 dark:border-white/5">
+<button class="text-black dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h2 class="text-black dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Comprovante</h2>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col pb-6">
+<!-- Image Preview Section -->
+<div class="w-full relative group cursor-pointer">
+<div class="aspect-[4/3] w-full bg-gray-800 relative overflow-hidden">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close up photo of a fuel pump receipt showing liters and total price" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxi2N2r9QLtNi_HJVLC9AA1TBH_xS--RrO0LJoDIBhpF6vWHBlgv7W2dnoGfT7LQOMEUSxrFtAhQIVeKYzCyyx_UIrHVdOrg3KizDcZbgvb55ZBq7Wfbm4npsAEqWJ60xyyf-8OWNwjffTkJUcv11cRPNMXVo9xSGVP2paw5IG0QOw8vFgZPCC5Knqpg3IkBy6F4Su86zyC1zyCO8SRmLJH9U3yIsJDFPhgBoPYtGrpqR3_yyHVHwNiSRq_kwNyIfoo9gn6TeW3dw");'>
+</div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent opacity-60"></div>
+</div>
+<!-- Zoom Indicator -->
+<div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md p-2 rounded-full text-white shadow-lg border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">zoom_in</span>
+</div>
+</div>
+<!-- Financial Highlight -->
+<div class="px-6 pt-6 pb-2 text-center flex flex-col items-center">
+<!-- Chips / Badge -->
+<div class="mb-3">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 shadow-[0_0_15px_rgba(244,244,37,0.2)]">
+<span class="material-symbols-outlined text-black text-[18px]">local_gas_station</span>
+<p class="text-black text-sm font-bold leading-normal uppercase tracking-wide">Combustível</p>
+</div>
+</div>
+<!-- Value -->
+<h1 class="text-expense tracking-tight text-[36px] font-extrabold leading-tight">- R$ 1.250,00</h1>
+</div>
+<!-- Divider -->
+<div class="w-full px-6 py-4">
+<div class="h-px w-full bg-gray-200 dark:bg-white/10"></div>
+</div>
+<!-- Details List -->
+<div class="flex flex-col px-4 gap-2">
+<!-- Driver Item -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 shadow-sm border border-gray-200 dark:border-white/10" data-alt="Portrait of truck driver Carlos Silva smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBomlmBBV6TAUzZh5olQcQ0hr83_nf-xiCp7zmCdfn9ZU7ZQV6D8mF-SViK3qNBd4yy9HW9ygyR--_V84Pb5z0O4vmDFtKYILqJBFxd0jW42XFjUwCvtwZEru1MtJVPHokc_X1stZc8p9xAE5h8hPs1ipi2QCVsmm7EJ5SgNRGwUd40xVNw1bqXj4W21fwTAuFH2yvkORES_YY79A488J2MUs8R58i9RHXF2plK-JmMKK5pzrA6oTPvS9GudIZRHV8vi3WFXqH4rXo");'>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-black dark:text-white text-base font-medium leading-snug">Carlos Silva</p>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-gray-500 dark:text-[#baba9c] text-[16px]">local_shipping</span>
+<p class="text-gray-500 dark:text-[#baba9c] text-sm font-normal">Placa: ABC-1234</p>
+</div>
+</div>
+</div>
+<!-- Date/Time Item -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 dark:bg-surface-dark text-black dark:text-primary">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-gray-500 dark:text-[#baba9c] text-xs font-medium uppercase tracking-wider mb-0.5">Data e Hora</p>
+<p class="text-black dark:text-white text-base font-medium leading-snug">12 Out, 2023 • 14:30</p>
+</div>
+</div>
+<!-- Location Item -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 dark:bg-surface-dark text-black dark:text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-gray-500 dark:text-[#baba9c] text-xs font-medium uppercase tracking-wider mb-0.5">Localização</p>
+<p class="text-black dark:text-white text-base font-medium leading-snug line-clamp-2">Posto Shell, Rodovia BR-116, km 45</p>
+</div>
+<div class="h-12 w-16 bg-gray-700 rounded-lg overflow-hidden relative shrink-0 opacity-80" data-location="Gas Station on Map" style="https://placeholder.pics/svg/300">
+<div class="absolute inset-0 bg-cover bg-center grayscale opacity-60" data-alt="Small map thumbnail showing location pin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1NfWMXFAzqiRd8F3UPbxWnluhdc5LoO8UxzJxdHVTr9oBCEihn6zMEjjcIkOo74iH_3bkL-vSl1S4Q0GKpAzXI4nk3miToKLhycb5qZXCmOhsk314k1vrw2dwzJvF7_7b5mlGcZcXwkXI7QVuSxRjf-JspSvAJz2Voj31WJUR_1pScCwhhRXmxSyUdz2aw1rPffKbfbvXrNNgKX5QGPV1aq0ckAiwLC3Ax9EJ86avgJMw4z2lJjTtMtfgmBQ-iStPK4aKv2Fqn60");'></div>
+</div>
+</div>
+</div>
+<!-- Link Action -->
+<div class="w-full flex justify-center py-6">
+<button class="group flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="underline underline-offset-4 decoration-gray-500/30 group-hover:decoration-primary">Ver Histórico de Alterações</span>
+</button>
+</div>
+</main>
+<!-- Bottom Actions Sticky Footer -->
+<footer class="sticky bottom-0 z-40 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-white/5 p-4 pb-8">
+<div class="flex gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 h-12 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent text-black dark:text-white font-medium hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                    Editar
+                </button>
+<button class="flex-1 flex items-center justify-center gap-2 h-12 rounded-lg bg-primary text-black font-bold shadow-lg shadow-primary/20 hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                    Exportar PDF
+                </button>
+</div>
+</footer>
+</div>
+</body></html>

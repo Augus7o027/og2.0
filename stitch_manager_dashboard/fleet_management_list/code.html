@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#f2f20d",
+                "background-light": "#f8f8f5",
+                "background-dark": "#121212",
+                "card-dark": "#1e1e1e",
+                "surface-dark": "#2a2a1a",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<title>Fleet Management List</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark/95 backdrop-blur-md px-4 pt-6 pb-2">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-2xl">local_shipping</span>
+<h2 class="text-2xl font-bold leading-tight tracking-tight">Frota</h2>
+</div>
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-200 dark:bg-card-dark text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+</div>
+<!-- SearchBar -->
+<div class="pb-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-slate-400 dark:text-[#cbcb90] flex border-none bg-slate-100 dark:bg-surface-dark items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-surface-dark focus:border-none h-full placeholder:text-slate-500 dark:placeholder:text-[#cbcb90]/60 px-4 pl-2 text-base font-normal leading-normal" placeholder="Pesquisar placa ou modelo..." value=""/>
+</div>
+</label>
+</div>
+</header>
+<main class="flex-1 px-4 py-4 space-y-4">
+<!-- Fleet Status Summary (Quick Filters) -->
+<div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+<div class="bg-primary text-black px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap">Todos (12)</div>
+<div class="bg-slate-100 dark:bg-card-dark text-slate-600 dark:text-slate-300 px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap">Ativos (8)</div>
+<div class="bg-slate-100 dark:bg-card-dark text-slate-600 dark:text-slate-300 px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap">Em Viagem (3)</div>
+<div class="bg-slate-100 dark:bg-card-dark text-slate-600 dark:text-slate-300 px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap">Manutenção (1)</div>
+</div>
+<!-- Vehicle List -->
+<div class="space-y-3">
+<!-- ListItem: In Trip -->
+<div class="flex flex-col gap-1 bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="text-black flex items-center justify-center rounded-lg bg-primary shrink-0 size-12">
+<span class="material-symbols-outlined">fire_truck</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-none mb-1 tracking-tight">ABC-1234</p>
+<p class="text-slate-500 dark:text-[#cbcb90] text-sm font-medium leading-tight">Scania R450 • Caminhão</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="px-2 py-1 rounded-md bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider border border-primary/30">
+                            Em Viagem
+                        </div>
+</div>
+</div>
+</div>
+<!-- ListItem: Active -->
+<div class="flex flex-col gap-1 bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="text-slate-600 dark:text-white flex items-center justify-center rounded-lg bg-slate-100 dark:bg-surface-dark shrink-0 size-12">
+<span class="material-symbols-outlined">fire_truck</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-none mb-1 tracking-tight">XYZ-5678</p>
+<p class="text-slate-500 dark:text-[#cbcb90] text-sm font-medium leading-tight">Volvo FH 540 • Carreta</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20">
+                            Ativo
+                        </div>
+</div>
+</div>
+</div>
+<!-- ListItem: Maintenance -->
+<div class="flex flex-col gap-1 bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="text-slate-600 dark:text-white flex items-center justify-center rounded-lg bg-slate-100 dark:bg-surface-dark shrink-0 size-12">
+<span class="material-symbols-outlined">fire_truck</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-none mb-1 tracking-tight">DEF-9012</p>
+<p class="text-slate-500 dark:text-[#cbcb90] text-sm font-medium leading-tight">M. Benz Actros • Caminhão</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="px-2 py-1 rounded-md bg-rose-500/10 text-rose-500 text-[10px] font-bold uppercase tracking-wider border border-rose-500/20">
+                            Manutenção
+                        </div>
+</div>
+</div>
+</div>
+<!-- ListItem: Active -->
+<div class="flex flex-col gap-1 bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="text-slate-600 dark:text-white flex items-center justify-center rounded-lg bg-slate-100 dark:bg-surface-dark shrink-0 size-12">
+<span class="material-symbols-outlined">fire_truck</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-none mb-1 tracking-tight">GHI-3456</p>
+<p class="text-slate-500 dark:text-[#cbcb90] text-sm font-medium leading-tight">Iveco Stralis • Carreta</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20">
+                            Ativo
+                        </div>
+</div>
+</div>
+</div>
+<!-- ListItem: In Trip -->
+<div class="flex flex-col gap-1 bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-100 dark:border-white/5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="text-black flex items-center justify-center rounded-lg bg-primary shrink-0 size-12">
+<span class="material-symbols-outlined">fire_truck</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-none mb-1 tracking-tight">JKL-7890</p>
+<p class="text-slate-500 dark:text-[#cbcb90] text-sm font-medium leading-tight">Scania R500 • Caminhão</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="px-2 py-1 rounded-md bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider border border-primary/30">
+                            Em Viagem
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-8 right-6">
+<button class="flex items-center justify-center h-14 px-6 rounded-full bg-primary text-black font-bold shadow-lg shadow-primary/20 active:scale-95 transition-transform gap-2">
+<span class="material-symbols-outlined text-2xl">add</span>
+<span>Novo Caminhão</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<nav class="sticky bottom-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-slate-100 dark:border-white/5 px-6 pt-3 pb-8 flex justify-between items-center">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-slate-400">dashboard</span>
+<span class="text-[10px] font-medium text-slate-400">Início</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<span class="text-[10px] font-bold text-primary">Frota</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-slate-400">payments</span>
+<span class="text-[10px] font-medium text-slate-400">Finanças</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-slate-400">person</span>
+<span class="text-[10px] font-medium text-slate-400">Perfil</span>
+</div>
+</nav>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

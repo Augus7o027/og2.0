@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lista de Lançamentos - OG 2.0</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FFD700", // Yellow from the dashboard
+                        secondary: "#2563eb",
+                        success: "#10b981",
+                        danger: "#ef4444",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 ios-blur border-b border-slate-200 dark:border-slate-800">
+<div class="px-4 pt-4 pb-3">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-xl font-bold tracking-tight">Lista de Lançamentos</h1>
+<div class="flex items-center gap-2">
+<button class="relative p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-primary bg-primary/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL5en6upZq7EiT46MPUvUAldFEILj3ijZ3_j6YJ2KfV1IPX-EE3u6f-zIIfqmJGYAFQhikT8FLivbNSzpoKGCiyuh8HqQcVHiq8pCUQtsB7QUu8iTRWSy9yv80vvKQ_D_aezkNY9RRpiyFFHYHvzDhoes7KOvQ8OVngN_Sq5WH9NDDX_a7G48xCc-K-u5eqr-i1joDzDNvoRdOLRIu0IKTafLLTQ6t1kh0oqSMMAuPqL7Ll3ZbgfgQXmfNSJYtZfJQvtI7pcDNa1o"/>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary text-sm" placeholder="Buscar por motorista, placa..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-xl">tune</span>
+<span class="text-sm font-medium">Filtros</span>
+</button>
+</div>
+</div>
+</header>
+<main class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Hoje, 24 de Outubro</h2>
+<span class="text-xs font-medium text-slate-400">3 lançamentos</span>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50 space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+<img alt="Driver" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBycNwQoj38f_nWawCaV5mqDA8xUJOfhHGjTm6mO2GRePsQr7GdNEFe0qxcuoioCctMpdJL_N3lK6liQxdY_GFn1iHwQ353Qn8COdnA5GvE3Eu_CxQC5vUEmCECboU_oa39GvkvUbk_H4KoJNViGSmYADBCOxFtTgGg5MJeKKHF10oC8sORz1Ky_uc_lhyYqg8DQAnUZUXMd1ukdEY5ayHWwV1z-9L57qqdZfMdOXEqCbUjA_do1y2TkHA6V-fQfXDekwjrLE6kCG0"/>
+</div>
+<div>
+<p class="font-semibold text-sm">Ricardo Silva</p>
+<p class="text-[10px] font-mono bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400 inline-block">ABC-1234</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-danger/10 text-danger border border-danger/20">Despesa</span>
+</div>
+<div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">Abastecimento Posto São José - Diesel S10</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">Combustível</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-50 dark:border-slate-700 flex justify-between items-end">
+<span class="text-[10px] text-slate-400">14:32 • 24/10/2023</span>
+<span class="text-lg font-bold text-danger">- R$ 1.450,00</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50 space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+<img alt="Driver" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADP1UkZ_7ZlOyRYX2fA6dCHHzOyzGUQo_3G6tZA42cNG9RD7AymEnzRgEGTDSVLcD72fspjxL52m-OE42srNvqOLNgzzdXhA3U73NRPuS7KGKo3WNqCjM3-TWXj7ngT1QU4RLOOM3UatlaU8f4oesOxX0Q04BqZxucUhrxED9DJvd_kNPqA4iwmNXFod-631kcqjVdC36OAr8yl-HT3CrMO0M5v0cRB6ioAt1hZJ3dCvds1LZ1nepNLxJJAufTaArL-OPqR8Gyi_w"/>
+</div>
+<div>
+<p class="font-semibold text-sm">Carlos Oliveira</p>
+<p class="text-[10px] font-mono bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400 inline-block">XYZ-5678</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-success/10 text-success border border-success/20">Frete</span>
+</div>
+<div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">Transporte de Grãos - Rota SP x PR</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400">Logística</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-50 dark:border-slate-700 flex justify-between items-end">
+<span class="text-[10px] text-slate-400">11:15 • 24/10/2023</span>
+<span class="text-lg font-bold text-success">R$ 8.200,00</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Ontem, 23 de Outubro</h2>
+<span class="text-xs font-medium text-slate-400">1 lançamento</span>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50 space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+<img alt="Driver" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuFdFJLi82mGBy_MwGh-vptuTyMDao-sVzLV8JH7o9_s9ei_xQ0yN8GFMUQ5iiS6cW_VYhZS_S3U8KsvilbMXLU-phO_iqZ2EWb3DRcDzRiswdHPWKS0tOllPMgmrROh2FgeyRBGK1TwDpPLVa8K9U6P2D_Gd2PotZ9oPIyUzeKbCjLgo567XeHN6ePF9Mo5N31L47-6orf7eH_IHR1vdKbJ4_ZohvB8Gunv6fAeKwpgnrHf8Ewl7FettrxCUoWz2pwmTwWHWYqt4"/>
+</div>
+<div>
+<p class="font-semibold text-sm">Marcos Silva</p>
+<p class="text-[10px] font-mono bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400 inline-block">DEF-9012</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-danger/10 text-danger border border-danger/20">Despesa</span>
+</div>
+<div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">Pedágio Rod. dos Bandeirantes KM 45</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400">Pedágio</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-50 dark:border-slate-700 flex justify-between items-end">
+<span class="text-[10px] text-slate-400">09:40 • 23/10/2023</span>
+<span class="text-lg font-bold text-danger">- R$ 124,50</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50 space-y-3 opacity-80">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+<img alt="Driver" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIRdoXagBkj4pHWTfXIA9Jsgl6PT9yqHlaYZkR3AVxhZb1COGSnPUAD_kk9V_MIX8tgC_p62V85KMzUGmj9yyUFbkE_YnWWjFbr-IsRF2m0EAdF30b-_sp_6z5SiWLRFLG4vqUdxZ3ozZdVpBxYMp5L028L94v0C7k2kdE8fBQeNNMzpmv668kvDRluhQjkLvhWhZy0e6ho-1fUsn5yG9YVQJFDe1ILEirwI011lzCnFHvq4w1VcMKIcL5MIFPxNYWoAOfVjvgxMQ"/>
+</div>
+<div>
+<p class="font-semibold text-sm">Jefferson Santos</p>
+<p class="text-[10px] font-mono bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400 inline-block">GHI-3456</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-danger/10 text-danger border border-danger/20">Despesa</span>
+</div>
+<div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">Troca de óleo e filtros (Preventiva)</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400">Manutenção</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-50 dark:border-slate-700 flex justify-between items-end">
+<span class="text-[10px] text-slate-400">16:20 • 22/10/2023</span>
+<span class="text-lg font-bold text-danger">- R$ 2.890,00</span>
+</div>
+</div>
+</main>
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-slate-900 rounded-full shadow-lg shadow-primary/20 flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 ios-blur border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex items-center justify-between z-50">
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-primary fill-current">receipt_long</span>
+<span class="text-[10px] font-bold text-primary">Lançamentos</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">local_shipping</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">Veículos</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">monitoring</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">Relatórios</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">settings</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">Ajustes</span>
+</button>
+</nav>
+<button class="fixed bottom-32 left-6 w-10 h-10 bg-slate-800 dark:bg-white text-white dark:text-slate-800 rounded-full flex items-center justify-center shadow-lg z-40" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-xl">contrast</span>
+</button>
+
+</body></html>

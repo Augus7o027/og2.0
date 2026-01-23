@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recuperação de Senha</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181811",
+                        "surface-dark": "#26261a",
+                        "secondary-blue": "#3b82f6",
+                        "secondary-gray": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(600px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col overflow-hidden">
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center px-4 h-16 justify-between relative">
+<button class="text-gray-900 dark:text-white flex items-center justify-center rounded-full w-10 h-10 hover:bg-black/5 dark:hover:bg-white/10 transition-colors z-10">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="absolute inset-0 flex items-center justify-center text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-tight pointer-events-none">
+                Recuperação de Senha
+            </h1>
+<div class="w-10"></div> 
+</div>
+</header>
+<main class="flex-1 flex flex-col px-6 pt-10 pb-6 w-full max-w-md mx-auto">
+<div class="flex justify-center mb-8">
+<div class="p-5 bg-surface-dark rounded-full shadow-lg border border-white/5 relative group">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<span class="material-symbols-outlined text-primary text-5xl relative z-10">lock_reset</span>
+</div>
+</div>
+<div class="text-center mb-10 space-y-3">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Esqueceu sua senha?</h2>
+<p class="text-gray-500 dark:text-[#baba9c] text-sm leading-relaxed px-2">
+                Informe seu e-mail cadastrado para receber as instruções de redefinição
+            </p>
+</div>
+<div class="w-full space-y-6 flex-1">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 ml-1" for="email">E-mail Cadastrado</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none transition-colors group-focus-within:text-primary text-[#baba9c]">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-4 border-none rounded-xl bg-white dark:bg-surface-dark text-gray-900 dark:text-white placeholder-[#baba9c] focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-black sm:text-base shadow-sm transition-all" id="email" placeholder="ex: nome@transportadora.com" type="email"/>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-black font-bold py-4 px-4 rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all mt-4">
+<span>Enviar Link de Recuperação</span>
+</button>
+</div>
+<div class="mt-auto pt-8 pb-4 text-center">
+<a class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-[#baba9c] hover:text-primary dark:hover:text-primary transition-colors py-2 px-4 rounded-lg hover:bg-surface-dark" href="#">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+                Voltar para o Login
+            </a>
+</div>
+</main>
+
+</body></html>

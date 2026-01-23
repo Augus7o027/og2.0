@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Super Admin Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#222210",
+                        "surface-dark": "#2C2C1D",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #222210;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #393928;
+            border-radius: 4px;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden selection:bg-primary selection:text-black">
+<div class="relative min-h-screen flex flex-col pb-[100px]">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-black/5 dark:border-white/5">
+<div class="flex items-center justify-between px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile picture showing a professional administrator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAul15wJRnrmEDXte0BUfPpFTFxoTFtzno8UkEZ9s3R6Z6gKPMwgCbLqcSu1CsK6RLiAHdUMNyjTxS9hU6qfdrOQQ7qVu89OfpTrH97mh86CB9TFMLuCFnhDej4Cn0JKG-iTE1Vg9tfa_IxwKUIfqB6gqWPEuQ2AWH-s8rIEx7lVyw9fVjC0ZI9a-JRM5z2y32zU9wxhElnjU-uiWY6n-pTZfCrO2TKryA8lm-BB6LAxtBhiADxO4heVZeptOEQ09p5YrpV1uyop0U");'>
+</div>
+<div class="absolute bottom-0 right-0 size-3 bg-primary rounded-full border-2 border-background-dark"></div>
+</div>
+<div>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Welcome back</p>
+<h2 class="text-base font-bold leading-tight">Super Admin</h2>
+</div>
+</div>
+<button class="relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border border-background-dark"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col gap-6 p-4">
+<!-- KPI Grid -->
+<section>
+<div class="grid grid-cols-2 gap-3">
+<!-- Card 1: Active Companies -->
+<div class="flex flex-col justify-between rounded-xl p-4 bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 h-[140px]">
+<div class="flex justify-between items-start">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-[20px]">business</span>
+</div>
+<span class="text-green-500 text-xs font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 5%
+                            </span>
+</div>
+<div>
+<p class="text-primary text-2xl font-bold leading-none mb-1">1,240</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-medium">Active Companies</p>
+</div>
+</div>
+<!-- Card 2: Total Drivers -->
+<div class="flex flex-col justify-between rounded-xl p-4 bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 h-[140px]">
+<div class="flex justify-between items-start">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+</div>
+<div>
+<p class="text-white text-2xl font-bold leading-none mb-1">8,543</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-medium">Total Drivers</p>
+</div>
+</div>
+<!-- Card 3: WhatsApp Volume -->
+<div class="flex flex-col justify-between rounded-xl p-4 bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 h-[140px]">
+<div class="flex justify-between items-start">
+<div class="bg-[#25D366]/20 p-2 rounded-lg text-[#25D366]">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/10 text-gray-400 border border-white/5">TODAY</span>
+</div>
+<div>
+<p class="text-white text-2xl font-bold leading-none mb-1">45.2k</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-medium">WhatsApp Msgs</p>
+</div>
+</div>
+<!-- Card 4: API Health -->
+<div class="flex flex-col justify-between rounded-xl p-4 bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 h-[140px]">
+<div class="flex justify-between items-start">
+<div class="bg-blue-500/20 p-2 rounded-lg text-blue-400">
+<span class="material-symbols-outlined text-[20px]">api</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="size-2 rounded-full bg-green-500 animate-pulse"></div>
+</div>
+</div>
+<div>
+<p class="text-green-400 text-lg font-bold leading-none mb-1 tracking-tight">Operational</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-medium">99.9% Uptime</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Growth Chart -->
+<section class="rounded-xl bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 p-5">
+<div class="flex justify-between items-end mb-6">
+<div>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Platform Growth</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-black dark:text-white">+124</h3>
+<span class="text-xs text-gray-500 dark:text-gray-400">new sign-ups</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-green-500/10 px-2 py-1 rounded text-green-500 text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span> 12%
+                    </div>
+</div>
+<div class="relative h-[160px] w-full">
+<!-- SVG Chart -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 400 160">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#f4f425" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#f4f425" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid lines -->
+<line stroke="#444" stroke-dasharray="4 4" stroke-opacity="0.3" stroke-width="1" x1="0" x2="400" y1="120" y2="120"></line>
+<line stroke="#444" stroke-dasharray="4 4" stroke-opacity="0.3" stroke-width="1" x1="0" x2="400" y1="80" y2="80"></line>
+<line stroke="#444" stroke-dasharray="4 4" stroke-opacity="0.3" stroke-width="1" x1="0" x2="400" y1="40" y2="40"></line>
+<!-- Area -->
+<path d="M0,120 C40,110 80,90 120,95 C160,100 200,60 240,50 C280,40 320,70 360,40 C380,25 400,20 400,20 L400,160 L0,160 Z" fill="url(#chartGradient)"></path>
+<!-- Line -->
+<path d="M0,120 C40,110 80,90 120,95 C160,100 200,60 240,50 C280,40 320,70 360,40 C380,25 400,20 400,20" fill="none" stroke="#f4f425" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Data Point -->
+<circle cx="400" cy="20" fill="#f4f425" r="4"></circle>
+<circle cx="400" cy="20" fill="#f4f425" fill-opacity="0.2" r="10"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-2 px-1">
+<span class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Week 1</span>
+<span class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Week 2</span>
+<span class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Week 3</span>
+<span class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Week 4</span>
+</div>
+</section>
+<!-- Recent Onboardings -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Recent Onboardings</h3>
+<button class="text-xs text-primary font-medium hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- List Item 1 -->
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 hover:ring-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-gray-800 flex items-center justify-center text-white bg-cover bg-center" data-alt="Company logo for Logistics Co with a truck icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9zQGrGUwf_5PJaU1esVJJZ4ZTZMuKFViwxWNz7c0IcP_SH3PWsIl6I8o6d5_evB8EoYicVZnx-e7VOHzH6FQE9k-nnPaS-3ay0KsxROM4PLiYimsiPyepz6kD-pqDqBH-lHIai8kjSdKodx4NHzkwtl2_mQVEYa1wZ4pq4Ps6db0NSVCsUeXnVkhK_hGcZse1zfSZXxQ23PzYvAFLM8fe8Z9yFPyJjVZ2Vo1qibJyB-NpxvI1KFtORAnVoTMlguJU3Cd78MBRMYc");'>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-black dark:text-white">Logistics Co.</h4>
+<div class="flex items-center gap-2">
+<span class="text-xs text-gray-500 dark:text-gray-400">Enterprise Plan</span>
+<span class="size-1 rounded-full bg-gray-500"></span>
+<span class="text-[10px] text-gray-500 dark:text-gray-400">2h ago</span>
+</div>
+</div>
+</div>
+<div class="px-2.5 py-1 rounded-md bg-green-500/10 border border-green-500/20">
+<span class="text-[11px] font-bold text-green-500">Active</span>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 hover:ring-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-gray-800 flex items-center justify-center text-white bg-cover bg-center" data-alt="Company logo for FastFleet Inc with speed lines" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBp6TAbhfWOECiMQlP9ypxEjYGJyFppWJaz-JFhI2Z7nw1eSrTLYCQL61QWkDchUzZWoN3lJ1NSPr4DeWHiOveIQmCHHxv77Ni0O3jJChhiGPU9tGyxiLgaJlN1HMyK1PDGw1nOmPM26OgFemakw7rYW6-NegtRc9jEa-LkYur8fM2YycpcYd8YLolmGC-ceK4XQA6jWPkGj67v6f0SUMYmsCtPF6n9Pokr57IevPJNc2ciPuLvdNAwmabX1xzvH0tzLEM1tGK4tk");'>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-black dark:text-white">FastFleet Inc.</h4>
+<div class="flex items-center gap-2">
+<span class="text-xs text-gray-500 dark:text-gray-400">Starter Plan</span>
+<span class="size-1 rounded-full bg-gray-500"></span>
+<span class="text-[10px] text-gray-500 dark:text-gray-400">5h ago</span>
+</div>
+</div>
+</div>
+<div class="px-2.5 py-1 rounded-md bg-yellow-500/10 border border-yellow-500/20">
+<span class="text-[11px] font-bold text-yellow-500">Pending</span>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white dark:bg-surface-dark shadow-sm ring-1 ring-black/5 dark:ring-white/5 hover:ring-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-gray-800 flex items-center justify-center text-white bg-cover bg-center" data-alt="Company logo for Global Transports with globe icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDXaV4JUl0ch_fpU5-7ScHsWn5LeMHgWjkFRQ1YRp-b0Op7fdYpC-ONTQSh118rfWPNxKKnA0KzzazR665luX-N8H9iaWn2z9EHBSbdMfUeFV1TF2emvbkubZK4HnLR1Q-xr3cxQrezS25T0FTe8fFZU-3IcQ_cbfcRKiD6LrQBvCj6ZsHib4LuxK0158tJ_t8RSmTx35UELX4Z_2q9UImjRrzjWdnXi_QfKBuKGzMHKlNixLG-6xCNW5xr5jXe26fCcsaHhY1oUIg");'>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-black dark:text-white">Global Transports</h4>
+<div class="flex items-center gap-2">
+<span class="text-xs text-gray-500 dark:text-gray-400">Pro Plan</span>
+<span class="size-1 rounded-full bg-gray-500"></span>
+<span class="text-[10px] text-gray-500 dark:text-gray-400">1d ago</span>
+</div>
+</div>
+</div>
+<div class="px-2.5 py-1 rounded-md bg-green-500/10 border border-green-500/20">
+<span class="text-[11px] font-bold text-green-500">Active</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-background-light/80 dark:bg-background-dark/90 backdrop-blur-xl border-t border-black/5 dark:border-white/5 pb-safe z-50">
+<div class="flex items-center justify-around h-[64px] px-2">
+<a class="flex flex-col items-center justify-center gap-1 w-full h-full text-primary group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+<span class="text-[10px] font-medium">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full h-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">business</span>
+<span class="text-[10px] font-medium">Companies</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full h-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">group</span>
+<span class="text-[10px] font-medium">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-full h-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

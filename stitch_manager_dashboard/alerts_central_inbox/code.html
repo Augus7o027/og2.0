@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alerts Central Inbox</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181811", // Using the example's dark color
+                        "card-dark": "#2a2a20",
+                        "card-lighter": "#393928",
+                        "critical": "#FF5252",
+                        "warning": "#f4f425",
+                        "info": "#448AFF",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "Noto Sans", "sans-serif"],
+                        "body": ["Inter", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-black">
+<div class="relative mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center justify-between bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md px-4 py-3 border-b border-gray-200 dark:border-white/5">
+<div class="flex flex-col">
+<h2 class="text-xl font-bold leading-tight tracking-tight">Central de Alertas</h2>
+<p class="text-xs text-gray-500 dark:text-gray-400">Gerenciamento de Frota</p>
+</div>
+<div class="flex items-center justify-end gap-3">
+<button class="flex items-center justify-center rounded-full bg-transparent p-2 text-gray-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="relative flex items-center justify-center rounded-full bg-card-lighter p-2 text-primary hover:bg-opacity-80 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="absolute top-1.5 right-2 h-2 w-2 rounded-full bg-primary border-2 border-card-lighter"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Area (Scrollable) -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+<!-- Stats Section -->
+<section class="p-4">
+<div class="flex gap-3">
+<div class="flex min-w-[100px] flex-1 flex-col justify-between rounded-xl bg-card-lighter p-4 shadow-sm border border-white/5">
+<div class="mb-2 flex items-center justify-between">
+<span class="material-symbols-outlined text-gray-400" style="font-size: 20px;">inbox</span>
+<span class="flex h-2 w-2 rounded-full bg-white"></span>
+</div>
+<div>
+<p class="text-2xl font-bold leading-tight text-white">5</p>
+<p class="text-xs font-medium text-gray-400">Novos</p>
+</div>
+</div>
+<div class="flex min-w-[100px] flex-1 flex-col justify-between rounded-xl bg-card-lighter p-4 shadow-sm border border-critical/20 relative overflow-hidden">
+<div class="absolute right-0 top-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-critical" style="font-size: 64px;">warning</span>
+</div>
+<div class="mb-2 flex items-center justify-between relative z-10">
+<span class="material-symbols-outlined text-critical" style="font-size: 20px;">error</span>
+</div>
+<div class="relative z-10">
+<p class="text-2xl font-bold leading-tight text-white">3</p>
+<p class="text-xs font-medium text-critical">Críticos</p>
+</div>
+</div>
+<div class="flex min-w-[100px] flex-1 flex-col justify-between rounded-xl bg-card-lighter p-4 shadow-sm border border-warning/20">
+<div class="mb-2 flex items-center justify-between">
+<span class="material-symbols-outlined text-warning" style="font-size: 20px;">flag</span>
+</div>
+<div>
+<p class="text-2xl font-bold leading-tight text-white">2</p>
+<p class="text-xs font-medium text-warning">Atenção</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Chips / Filters -->
+<section class="flex gap-2 overflow-x-auto px-4 pb-2 no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 shadow-lg shadow-primary/20">
+<span class="text-sm font-semibold text-black">Todos</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-lighter px-4 border border-white/5 hover:bg-white/10 transition-colors">
+<span class="h-2 w-2 rounded-full bg-critical"></span>
+<span class="text-sm font-medium text-white">Crítico</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-lighter px-4 border border-white/5 hover:bg-white/10 transition-colors">
+<span class="h-2 w-2 rounded-full bg-warning"></span>
+<span class="text-sm font-medium text-white">Atenção</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-lighter px-4 border border-white/5 hover:bg-white/10 transition-colors">
+<span class="h-2 w-2 rounded-full bg-info"></span>
+<span class="text-sm font-medium text-white">Info</span>
+</button>
+</section>
+<!-- Alerts List -->
+<div class="flex flex-col gap-3 p-4">
+<p class="px-1 text-xs font-bold uppercase tracking-wider text-gray-500">Hoje</p>
+<!-- Critical Alert Item -->
+<article class="group relative flex flex-col gap-3 rounded-2xl bg-card-lighter p-4 transition-all active:scale-[0.99] border-l-4 border-critical shadow-lg">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-critical/10 text-critical">
+<span class="material-symbols-outlined">assignment_late</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-bold text-white">Checklist Atrasado</h3>
+<span class="flex items-center rounded bg-critical/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-critical">Crítico</span>
+</div>
+<p class="text-sm font-medium text-gray-300">Caminhão Volvo FH (ABC-1234)</p>
+<div class="mt-1 flex items-center gap-1 text-xs text-gray-500">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>2h ago</span>
+<span class="mx-1">•</span>
+<span class="material-symbols-outlined text-[14px] text-[#25D366]">chat</span>
+<span class="text-[#25D366] font-medium">WhatsApp Entry</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-1 flex gap-3 pl-[52px]">
+<button class="flex flex-1 h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-bold text-black shadow-lg shadow-primary/10 hover:bg-primary/90">
+                            Resolver
+                        </button>
+<button class="flex h-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 px-4 text-sm font-medium text-white hover:bg-white/10">
+                            Delegar
+                        </button>
+</div>
+</article>
+<!-- Warning Alert Item -->
+<article class="group relative flex flex-col gap-3 rounded-2xl bg-card-lighter p-4 transition-all active:scale-[0.99] border-l-4 border-warning shadow-lg">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-warning/10 text-warning">
+<span class="material-symbols-outlined">local_gas_station</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-bold text-white">Consumo Anormal</h3>
+<span class="flex items-center rounded bg-warning/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-warning">Atenção</span>
+</div>
+<p class="text-sm font-medium text-gray-300">Fiat Fiorino (XYZ-9876)</p>
+<p class="mt-0.5 text-xs text-gray-400">Consumo 15% acima da média histórica.</p>
+<div class="mt-1 flex items-center gap-1 text-xs text-gray-500">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>4h ago</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-1 flex gap-3 pl-[52px]">
+<button class="flex flex-1 h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-bold text-black shadow-lg shadow-primary/10 hover:bg-primary/90">
+                            Verificar
+                        </button>
+<button class="flex h-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 px-4 text-sm font-medium text-white hover:bg-white/10">
+                            Ignorar
+                        </button>
+</div>
+</article>
+<p class="mt-4 px-1 text-xs font-bold uppercase tracking-wider text-gray-500">Ontem</p>
+<!-- Info Alert Item -->
+<article class="group relative flex flex-col gap-3 rounded-2xl bg-card-lighter p-4 transition-all active:scale-[0.99] border-l-4 border-info/50 opacity-90">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-info/10 text-info">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-bold text-white">Despesa Alta</h3>
+<span class="flex items-center rounded bg-info/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-info">Info</span>
+</div>
+<p class="text-sm font-medium text-gray-300">Manutenção (MNO-5544)</p>
+<div class="mt-1 flex items-center gap-1 text-xs text-gray-500">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Ontem, 14:30</span>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<button class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10 text-gray-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Warning Alert Item (Resolved style preview, lighter opacity) -->
+<article class="group relative flex flex-col gap-3 rounded-2xl bg-card-lighter/50 p-4 transition-all active:scale-[0.99] border border-white/5 opacity-60">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-700/50 text-gray-400">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-bold text-gray-300 line-through">Excesso de Velocidade</h3>
+<span class="flex items-center rounded bg-white/5 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-400">Resolvido</span>
+</div>
+<p class="text-sm font-medium text-gray-500">Scania R450 (XYZ-9876)</p>
+</div>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="absolute bottom-0 w-full bg-[#181811] border-t border-white/5 pb-5 pt-2 backdrop-blur-lg">
+<div class="flex justify-around items-center">
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Painel</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-[10px] font-medium">Frota</span>
+</a>
+<div class="relative flex flex-col items-center justify-center gap-1 p-2">
+<div class="absolute top-2 right-4 h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_rgba(244,244,37,0.8)]"></div>
+<span class="material-symbols-outlined text-primary icon-filled">notifications</span>
+<span class="text-[10px] font-bold text-primary">Alertas</span>
+</div>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Ajustes</span>
+</a>
+</div>
+</nav>
+<!-- Floating Gradient Effect for aesthetic -->
+<div class="pointer-events-none absolute bottom-0 left-0 h-32 w-full bg-gradient-to-t from-[#181811] to-transparent z-0"></div>
+</div>
+</body></html>

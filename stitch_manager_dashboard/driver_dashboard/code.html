@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver Dashboard - OG 2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#fbbf24", // Yellow from the screenshot
+              "background-light": "#f8fafc",
+              "background-dark": "#0f172a",
+              "success": "#22c55e",
+              "card-light": "#ffffff",
+              "card-dark": "#1e293b",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<header class="sticky top-0 z-50 bg-black text-white px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold tracking-wider">OG 2.0</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-icons-round text-2xl">notifications</span>
+<span class="absolute -top-1 -right-1 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-black font-bold text-xs">
+                GG
+            </div>
+</div>
+</header>
+<main class="px-6 pt-6 max-w-md mx-auto">
+<section class="mb-8">
+<h1 class="text-2xl font-bold">Olá, Gustavo! 👋</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Sexta-feira, 24 de Maio</p>
+</section>
+<section class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+<p class="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 mb-1">Lançamentos / Mês</p>
+<p class="text-xl font-bold text-success">R$ 4.250,00</p>
+<div class="mt-2 flex items-center text-[10px] text-slate-400">
+<span class="material-icons-round text-xs mr-1 text-success">trending_up</span>
+<span>12% que mês anterior</span>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+<p class="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 mb-1">Média Km/L</p>
+<p class="text-xl font-bold text-primary">11.95</p>
+<div class="mt-2 flex items-center text-[10px] text-slate-400">
+<span class="material-icons-round text-xs mr-1">local_gas_station</span>
+<span>Meta: 12.5 km/l</span>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-lg">Minhas Tarefas Pendentes</h2>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full">4 Ativas</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center p-4 bg-card-light dark:bg-card-dark rounded-xl shadow-sm border-l-4 border-primary dark:border-primary">
+<div class="flex-1">
+<h3 class="font-semibold text-sm">Checklist Pré-Viagem</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Veículo: ABC-1234 (Volvo FH 540)</p>
+</div>
+<button class="bg-primary text-black text-xs font-bold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                        Iniciar
+                    </button>
+</div>
+<div class="flex items-center p-4 bg-card-light dark:bg-card-dark rounded-xl shadow-sm border-l-4 border-slate-300 dark:border-slate-700">
+<div class="flex-1">
+<h3 class="font-semibold text-sm">Conferência de Carga</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Nota Fiscal: 44521</p>
+</div>
+<button class="bg-primary text-black text-xs font-bold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                        Abrir
+                    </button>
+</div>
+<div class="flex items-center p-4 bg-card-light dark:bg-card-dark rounded-xl shadow-sm border-l-4 border-slate-300 dark:border-slate-700">
+<div class="flex-1">
+<h3 class="font-semibold text-sm">Relatório de Manutenção</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Troca de óleo prevista para 500km</p>
+</div>
+<span class="material-icons-round text-slate-300">chevron_right</span>
+</div>
+</div>
+</section>
+<section class="bg-black text-white p-5 rounded-3xl relative overflow-hidden mb-8">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Viagem em curso</p>
+<h3 class="text-lg font-bold">São Paulo → Curitiba</h3>
+</div>
+<span class="material-icons-round text-primary">local_shipping</span>
+</div>
+<div class="flex gap-8">
+<div>
+<p class="text-[10px] text-slate-400">Restante</p>
+<p class="text-sm font-bold">142 km</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400">ETA</p>
+<p class="text-sm font-bold">14:45</p>
+</div>
+</div>
+</div>
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-primary/10 rounded-full"></div>
+</section>
+</main>
+<div class="fixed bottom-24 right-6 z-50">
+<button class="bg-primary text-black font-bold flex items-center gap-2 px-5 py-4 rounded-full shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-icons-round">add_shopping_cart</span>
+<span class="text-sm">Registrar Nova Despesa</span>
+</button>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/80 ios-blur border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons-round">dashboard</span>
+<span class="text-[10px] font-medium">Início</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-icons-round">receipt_long</span>
+<span class="text-[10px] font-medium">Despesas</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-icons-round">checklist</span>
+<span class="text-[10px] font-medium">Tarefas</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-icons-round">person_outline</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</button>
+</nav>
+
+</body></html>

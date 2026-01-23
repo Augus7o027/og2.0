@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestão de Usuários</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#181811", // Deep dark background from example
+                        "surface-dark": "#26261a", // Slightly lighter for cards/inputs
+                        "secondary-blue": "#3b82f6",
+                        "secondary-gray": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #f4f425;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #f4f425;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col overflow-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center px-4 h-16 justify-between">
+<button class="text-gray-900 dark:text-white flex items-center justify-center rounded-full w-10 h-10 hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">
+                Gestão de Usuários
+            </h1>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+<!-- Search and Add Section -->
+<div class="px-4 pt-4 pb-2 space-y-4">
+<!-- Search Bar -->
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#baba9c]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border-none rounded-xl bg-white dark:bg-surface-dark text-gray-900 dark:text-white placeholder-[#baba9c] focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-black sm:text-sm shadow-sm" placeholder="Buscar por nome ou e-mail..." type="text"/>
+</div>
+<!-- Invite Button -->
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-black font-bold py-3 px-4 rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">person_add</span>
+<span>Convidar Usuário</span>
+</button>
+</div>
+<!-- Section Title -->
+<div class="px-4 py-3 flex justify-between items-end">
+<h3 class="text-gray-900 dark:text-white text-xl font-bold tracking-tight">Equipe</h3>
+<span class="text-sm text-[#baba9c]">Total: 4</span>
+</div>
+<!-- User List -->
+<div class="flex flex-col gap-1 px-4">
+<!-- User Item 1 (Gestor) - Active -->
+<div class="group relative flex flex-col bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Portrait of a professional man in a suit" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_4WdLKDvpq0EqN18I34di63b1qslHqRx1crrzFrqvnUHuDeVlQtsa876dURewYewdxnNm5ii06LcOIcDViS2TbUaApinp9cAQF-wvcBSd-Jxit0WYym_f4SPVtQqK_c-3EAejAXKgdsLDH4cBSXwFzDSCh8xn2rIzsfTO1XC-XO7o-g2XjCfCfq79LRYYdJ7iU_H6y4f7tNoSzyKfMySz_GE7iF1U0sc-WsfmpeAsLSm-Xopn8J_EBlmPpyQn-7LZy65Cjiq6ZLU");'>
+</div>
+<div class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-500 border-2 border-white dark:border-surface-dark"></div>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="text-gray-900 dark:text-white text-base font-semibold truncate">Carlos Silva</p>
+<p class="text-[#baba9c] text-sm truncate">carlos@frota.com</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary text-black">
+                                    Gestor
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-[#baba9c] hover:text-primary transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-[#baba9c] hover:text-red-500 transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- User Item 2 (Financeiro) - Expanded Example -->
+<div class="group relative flex flex-col bg-white dark:bg-surface-dark rounded-xl shadow-sm border border-primary/30 overflow-hidden transition-all">
+<!-- Main Row -->
+<div class="p-4 flex items-start justify-between gap-3 cursor-pointer">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<div class="h-12 w-12 rounded-full bg-cover bg-center" data-alt="Portrait of a smiling woman with glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9xkmwi9RSLS9W1q8mSAWLqWlz3fGLYoQj6mZ5taMpMBLWz-alclcPVKeuYZ1h_B2r9kkYXAbNI20LE-Rx6BiwgV5xAnGEBaxFj-cm6SV-CNd0a8rOmvmH8K0hdCGa__4Mz5-O3YcS_nBLj-nTy7beEUZ0p4UI-LCtsnNvN4K0BfOgXS92nb2zzIc2DiNLD5nRN0t7VORZb44_gjv78rXUhfXr27U5XCw-spigeUn0xNYKnadOAKoBxlsXjuF9NVluV0oCoARYGDw");'>
+</div>
+<div class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-500 border-2 border-white dark:border-surface-dark"></div>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="text-gray-900 dark:text-white text-base font-semibold truncate">Ana Souza</p>
+<p class="text-[#baba9c] text-sm truncate">ana.souza@frota.com</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-blue/20 text-blue-400 border border-blue-500/20">
+                                    Financeiro
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-primary transition-colors rounded-full bg-primary/10">
+<span class="material-symbols-outlined text-[20px]">expand_less</span>
+</button>
+</div>
+</div>
+<!-- Expanded Permissions Panel -->
+<div class="bg-black/20 border-t border-white/5 px-4 py-3 space-y-3">
+<p class="text-xs font-bold text-[#baba9c] uppercase tracking-wider mb-2">Permissões de Acesso</p>
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-3">
+<div class="p-1.5 rounded-md bg-secondary-blue/10 text-blue-400">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<span class="text-sm text-gray-200">Acesso Financeiro</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-dark appearance-none cursor-pointer checked:right-0 checked:border-primary transition-all duration-300" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer border border-transparent" for="toggle1"></label>
+</div>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-3">
+<div class="p-1.5 rounded-md bg-gray-700/30 text-gray-400">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<span class="text-sm text-gray-400">Gestão de Frota</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-dark appearance-none cursor-pointer transition-all duration-300 left-0" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-700 cursor-pointer border border-transparent" for="toggle2"></label>
+</div>
+</div>
+<!-- Toggle 3 -->
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-3">
+<div class="p-1.5 rounded-md bg-secondary-blue/10 text-blue-400">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span>
+</div>
+<span class="text-sm text-gray-200">Visualizar Relatórios</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-dark appearance-none cursor-pointer checked:right-0 checked:border-primary transition-all duration-300" id="toggle3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer border border-transparent" for="toggle3"></label>
+</div>
+</div>
+<div class="pt-2 border-t border-white/5 flex justify-end gap-3">
+<button class="text-xs font-medium text-red-400 hover:text-red-300">Resetar Senha</button>
+</div>
+</div>
+</div>
+<!-- User Item 3 (Operacional) -->
+<div class="group relative flex flex-col bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<div class="h-12 w-12 rounded-full bg-cover bg-center" data-alt="Portrait of a serious man with a beard" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLPl0nI0OfqiQo3CsuRCf86cs-XjkkvJ9ed26e-0NADBmfaJhRJnt_dazD19OCDOyBqkerOCDHcHlJ9dUvwVhlucnKYB-7LW_rKuuiGFEFE9WfiUSvFnrwi7xWM5olbZh38yGFWuk6rSpuOnMqhJZyYMnwCUl0J4knVDhJy5_cIBHZeGdMip8l-uxnm8-Noeb5GDfGv3uhbVmtJAjc0dH5B8U1m4gkj3nJfIYRpNsbmqyKry7ECmwTPos_9wDOGwLDoCJaW8GjBEM");'>
+</div>
+<div class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-yellow-600 border-2 border-white dark:border-surface-dark"></div>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="text-gray-900 dark:text-white text-base font-semibold truncate">Roberto Dias</p>
+<p class="text-[#baba9c] text-sm truncate">roberto@frota.com</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700/50 text-gray-300 border border-gray-600/30">
+                                    Operacional
+                                </span>
+<span class="text-xs text-yellow-600 font-medium ml-1">Pendente</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-[#baba9c] hover:text-primary transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-[#baba9c] hover:text-red-500 transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- User Item 4 (Operacional) -->
+<div class="group relative flex flex-col bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all opacity-60">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<div class="h-12 w-12 rounded-full flex items-center justify-center bg-gray-700 text-white font-bold text-lg">
+                                MJ
+                            </div>
+<div class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-gray-500 border-2 border-white dark:border-surface-dark"></div>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="text-gray-900 dark:text-white text-base font-semibold truncate">Maria Julia</p>
+<p class="text-[#baba9c] text-sm truncate">maria@frota.com</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700/50 text-gray-300 border border-gray-600/30">
+                                    Operacional
+                                </span>
+<span class="text-xs text-gray-500 font-medium ml-1">Inativo</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-[#baba9c] hover:text-primary transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-[#baba9c] hover:text-red-500 transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Gradient for Scroll Indication -->
+<div class="fixed bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent pointer-events-none z-10"></div>
+</body></html>

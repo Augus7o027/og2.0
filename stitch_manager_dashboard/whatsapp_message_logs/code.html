@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WhatsApp Message Logs</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "primary-content": "#ffffff",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1c222b",
+                        "border-dark": "#2a3441",
+                        "accent-yellow": "#F59E0B", 
+                        "success": "#10B981",
+                        "error": "#EF4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark theme feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101922; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a3441; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4754; 
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-light dark:bg-background-dark border-x dark:border-border-dark border-slate-200">
+<!-- Header -->
+<div class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-border-dark">
+<button class="flex items-center justify-center p-2 -ml-2 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors rounded-full active:bg-slate-200 dark:active:bg-surface-dark">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h1 class="text-base font-bold text-slate-900 dark:text-white flex-1 text-center pr-8">Log de Mensagens</h1>
+<button class="flex items-center justify-center p-2 text-primary hover:bg-primary/10 rounded-full transition-colors absolute right-2">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Filters Section -->
+<div class="px-4 py-4 space-y-3 bg-surface-dark/5 dark:bg-surface-dark/30 border-b border-slate-200 dark:border-border-dark">
+<!-- Search & Tenant -->
+<div class="flex flex-col gap-3">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full h-10 pl-10 pr-3 rounded bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-slate-400 dark:text-white transition-all font-mono" placeholder="Buscar por telefone..." type="text"/>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</span>
+<select class="w-full h-10 pl-10 pr-8 rounded bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-slate-700 dark:text-slate-200 appearance-none cursor-pointer transition-all">
+<option>Todas as Empresas</option>
+<option>Transportadora Expresso</option>
+<option>Logística Rápida</option>
+</select>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</span>
+</div>
+</div>
+<!-- Quick Date Chips -->
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar -mx-4 px-4">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary text-white text-xs font-medium whitespace-nowrap shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                    Hoje
+                </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-600 dark:text-slate-300 text-xs font-medium whitespace-nowrap hover:border-primary/50 transition-colors">
+                    Ontem
+                </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-600 dark:text-slate-300 text-xs font-medium whitespace-nowrap hover:border-primary/50 transition-colors">
+                    7 dias
+                </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-surface-dark border border-error/30 dark:border-error/30 text-error text-xs font-medium whitespace-nowrap hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                    Erros
+                </button>
+</div>
+</div>
+<!-- Logs Timeline -->
+<div class="flex-1 overflow-y-auto pb-20">
+<div class="flex flex-col">
+<!-- Date Separator -->
+<div class="sticky top-0 z-10 flex justify-center py-3 bg-gradient-to-b from-background-light dark:from-background-dark via-background-light dark:via-background-dark to-transparent">
+<span class="bg-slate-200 dark:bg-border-dark text-slate-600 dark:text-slate-400 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase">Hoje, 24 Out</span>
+</div>
+<!-- Log Item: Success Inbound -->
+<div class="group relative flex gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer border-l-2 border-transparent hover:border-primary">
+<!-- Icon Column -->
+<div class="flex flex-col items-center pt-1">
+<div class="flex items-center justify-center w-8 h-8 rounded bg-primary/10 dark:bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[20px] font-bold">south_west</span>
+</div>
+<div class="h-full w-px bg-slate-200 dark:bg-border-dark my-1 group-last:hidden"></div>
+</div>
+<!-- Content Column -->
+<div class="flex-1 min-w-0 pb-3 border-b border-slate-100 dark:border-border-dark group-last:border-0">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono text-xs text-slate-500 dark:text-slate-400">14:45:02</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-success/10 text-success text-[10px] font-medium border border-success/20">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                Processado
+                            </span>
+</div>
+<h3 class="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">+55 11 98877-6655</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-2">
+                            Segue a foto do comprovante de abastecimento para o caminhão placa ABC-1234. Valor R$ 450,00.
+                        </p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-500 dark:text-slate-400">
+                                Action: Fuel Expense
+                            </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-500 dark:text-slate-400">
+                                Tenant: Transp. Expresso
+                            </span>
+</div>
+</div>
+</div>
+<!-- Log Item: Outbound System Response -->
+<div class="group relative flex gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer border-l-2 border-transparent hover:border-slate-400">
+<div class="flex flex-col items-center pt-1">
+<div class="flex items-center justify-center w-8 h-8 rounded bg-slate-200 dark:bg-surface-dark text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px] font-bold">north_east</span>
+</div>
+<div class="h-full w-px bg-slate-200 dark:bg-border-dark my-1 group-last:hidden"></div>
+</div>
+<div class="flex-1 min-w-0 pb-3 border-b border-slate-100 dark:border-border-dark group-last:border-0">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono text-xs text-slate-500 dark:text-slate-400">14:45:05</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-200 dark:bg-surface-dark text-slate-600 dark:text-slate-400 text-[10px] font-medium border border-slate-300 dark:border-border-dark">
+                                Enviado
+                            </span>
+</div>
+<h3 class="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">+55 11 98877-6655</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 italic line-clamp-2 leading-relaxed mb-2">
+                            "Comprovante recebido! Estamos processando os dados do abastecimento..."
+                        </p>
+</div>
+</div>
+<!-- Log Item: Error Inbound -->
+<div class="group relative flex gap-3 px-4 py-3 bg-error/5 dark:bg-error/5 hover:bg-error/10 dark:hover:bg-error/10 transition-colors cursor-pointer border-l-2 border-error/50">
+<div class="flex flex-col items-center pt-1">
+<div class="flex items-center justify-center w-8 h-8 rounded bg-error/10 dark:bg-error/20 text-error">
+<span class="material-symbols-outlined text-[20px] font-bold">priority_high</span>
+</div>
+<div class="h-full w-px bg-slate-200 dark:bg-border-dark my-1 group-last:hidden"></div>
+</div>
+<div class="flex-1 min-w-0 pb-3 border-b border-slate-100 dark:border-border-dark group-last:border-0">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono text-xs text-slate-500 dark:text-slate-400">14:32:10</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-error/10 text-error text-[10px] font-medium border border-error/20">
+<span class="material-symbols-outlined text-[12px]">error</span>
+                                Falha OCR
+                            </span>
+</div>
+<h3 class="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">+55 11 99988-7766</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-2">
+                            [Image Attachment]
+                        </p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-500 dark:text-slate-400">
+                                Error: Low Resolution
+                            </span>
+</div>
+</div>
+</div>
+<!-- Log Item: Warning Accent -->
+<div class="group relative flex gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer border-l-2 border-transparent hover:border-accent-yellow">
+<div class="flex flex-col items-center pt-1">
+<div class="flex items-center justify-center w-8 h-8 rounded bg-accent-yellow/10 dark:bg-accent-yellow/20 text-accent-yellow">
+<span class="material-symbols-outlined text-[20px] font-bold">south_west</span>
+</div>
+<div class="h-full w-px bg-slate-200 dark:bg-border-dark my-1 group-last:hidden"></div>
+</div>
+<div class="flex-1 min-w-0 pb-3 border-b border-slate-100 dark:border-border-dark group-last:border-0">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono text-xs text-slate-500 dark:text-slate-400">14:20:00</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-accent-yellow/10 text-accent-yellow text-[10px] font-medium border border-accent-yellow/20">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                                Revisão Manual
+                            </span>
+</div>
+<h3 class="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">+55 11 91234-5678</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-2">
+                            Motorista solicitando adiantamento de viagem. Valor não especificado claramente.
+                        </p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark text-slate-500 dark:text-slate-400">
+                                Action: Flagged for Manager
+                            </span>
+</div>
+</div>
+</div>
+<!-- Date Separator -->
+<div class="sticky top-0 z-10 flex justify-center py-3 mt-2 bg-gradient-to-b from-background-light dark:from-background-dark via-background-light dark:via-background-dark to-transparent">
+<span class="bg-slate-200 dark:bg-border-dark text-slate-600 dark:text-slate-400 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase">Ontem, 23 Out</span>
+</div>
+<!-- Log Item: Old Entry -->
+<div class="group relative flex gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-surface-dark/50 transition-colors cursor-pointer border-l-2 border-transparent hover:border-primary opacity-70">
+<div class="flex flex-col items-center pt-1">
+<div class="flex items-center justify-center w-8 h-8 rounded bg-primary/10 dark:bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[20px] font-bold">south_west</span>
+</div>
+<div class="h-full w-px bg-slate-200 dark:bg-border-dark my-1 group-last:hidden"></div>
+</div>
+<div class="flex-1 min-w-0 pb-3 border-b border-slate-100 dark:border-border-dark group-last:border-0">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono text-xs text-slate-500 dark:text-slate-400">18:15:22</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-success/10 text-success text-[10px] font-medium border border-success/20">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                Processado
+                            </span>
+</div>
+<h3 class="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 mb-1">+55 41 99999-0000</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-2">
+                            Chegada no destino final. Cliente assinou a nota.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Loading Indicator -->
+<div class="flex justify-center py-6">
+<span class="material-symbols-outlined animate-spin text-slate-400">progress_activity</span>
+</div>
+</div>
+<!-- Floating Detail Panel (Simulated Bottom Sheet) -->
+<!-- Hidden by default, visually represented as if user tapped a row -->
+<div class="hidden absolute bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-border-dark rounded-t-xl shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.3)] z-50 transform transition-transform translate-y-0">
+<div class="w-12 h-1 bg-slate-300 dark:bg-border-dark rounded-full mx-auto mt-3 mb-2"></div>
+<div class="px-6 py-4">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Detalhes da Mensagem</h2>
+<!-- Content would go here -->
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trip Cost Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "primary-dark": "#c2c21d",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#121212", 
+                        "surface-dark": "#1E1E1E",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen relative overflow-hidden flex flex-col font-display antialiased text-slate-900 dark:text-white pb-20">
+<header class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+<div class="flex items-center justify-between p-4 h-16">
+<button class="flex items-center justify-center text-slate-800 dark:text-white p-2 -ml-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold flex-1 text-center">Relatório de Custos</h1>
+<div class="flex items-center justify-end w-10">
+<button class="flex items-center justify-center text-slate-800 dark:text-white p-2 -mr-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 flex flex-col gap-5 overflow-y-auto pb-24">
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">search</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 border-none rounded-xl leading-5 bg-white dark:bg-surface-dark text-slate-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-surface-dark transition-all shadow-sm" placeholder="Buscar viagem (ID, Rota)..." type="text" value="#TRIP-2024-89"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<button class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400">
+<span class="material-symbols-outlined text-sm">tune</span>
+</button>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start mb-3">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">ID da Viagem</span>
+<span class="text-xl font-bold text-slate-900 dark:text-white">#TRIP-2024-89</span>
+</div>
+<span class="px-2 py-1 rounded-md bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-900/50">
+                Finalizada
+            </span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<span class="text-base font-medium text-gray-500 dark:text-gray-300">São Paulo, SP</span>
+<span class="material-symbols-outlined text-gray-400 text-sm">arrow_forward</span>
+<span class="text-base font-medium text-slate-800 dark:text-white">Curitiba, PR</span>
+</div>
+<div class="flex items-center justify-between border-t border-gray-100 dark:border-gray-700 pt-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full overflow-hidden bg-gray-200 shrink-0 border-2 border-white dark:border-gray-600">
+<img alt="Driver Carlos" class="size-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1ZJRZdA0qxXjgoE9BmqiiMi8Ox6eZA8xCwpcD5zI_cPOtLglbNK8wdeCFAaKIiDbfzqX6CS45WW7wV35JHNnzALi4TLBbFcNstJ3R-W6GmV_5H8XhpOtsmmJ9l4i2s9FfBXWSIENte3o5vg-650OnFZETgIEr-dbm8CtMB5Ss43rzlrv-ufov4n--_4o7UhzRb7EbbNqxdII5fQEMyP2NzAlx5aFOLXV3rbzity2woF-4xIuPPj3nk2bp3L_7cGVdXJ6NElJltQg"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900 dark:text-white">Carlos Silva</span>
+<span class="text-xs text-gray-500">Scania R450 • ABC-1234</span>
+</div>
+</div>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-white dark:bg-surface-dark p-3 rounded-xl shadow-sm flex flex-col justify-center items-center text-center gap-1 border border-transparent hover:border-gray-700 transition-colors">
+<span class="text-[10px] text-gray-500 uppercase font-bold tracking-wide">Frete</span>
+<span class="text-sm font-bold text-slate-800 dark:text-white">R$ 5.800</span>
+</div>
+<div class="bg-white dark:bg-surface-dark p-3 rounded-xl shadow-sm flex flex-col justify-center items-center text-center gap-1 border border-transparent hover:border-red-900/30 transition-colors relative overflow-hidden">
+<div class="absolute top-0 right-0 p-1 opacity-10">
+<span class="material-symbols-outlined text-red-500">trending_down</span>
+</div>
+<span class="text-[10px] text-gray-500 uppercase font-bold tracking-wide">Despesas</span>
+<span class="text-sm font-bold text-red-500 dark:text-red-400">- R$ 2.150</span>
+</div>
+<div class="bg-green-50 dark:bg-[#1a2e1a] p-3 rounded-xl shadow-sm flex flex-col justify-center items-center text-center gap-1 border border-green-200 dark:border-green-900 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-1 opacity-20">
+<span class="material-symbols-outlined text-green-500">trending_up</span>
+</div>
+<span class="text-[10px] text-green-700 dark:text-green-400 uppercase font-bold tracking-wide">Lucro</span>
+<span class="text-sm font-extrabold text-green-700 dark:text-green-400">R$ 3.650</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm">
+<h3 class="font-bold text-slate-800 dark:text-white mb-4 text-sm">Composição dos Custos</h3>
+<div class="flex items-center gap-6 justify-between">
+<div class="relative size-32 rounded-full shrink-0" style="background: conic-gradient(
+                    #f4f425 0% 60%, 
+                    #ef4444 60% 85%, 
+                    #3b82f6 85% 100%
+                 );">
+<div class="absolute inset-0 m-auto size-20 bg-white dark:bg-surface-dark rounded-full flex items-center justify-center flex-col">
+<span class="text-[10px] text-gray-500">Total</span>
+<span class="text-xs font-bold dark:text-white">2.1k</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-primary shrink-0"></div>
+<span class="text-xs text-gray-600 dark:text-gray-300 truncate">Combustível</span>
+</div>
+<span class="text-xs font-bold text-slate-900 dark:text-white">60%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-red-500 shrink-0"></div>
+<span class="text-xs text-gray-600 dark:text-gray-300 truncate">Manutenção</span>
+</div>
+<span class="text-xs font-bold text-slate-900 dark:text-white">25%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-blue-500 shrink-0"></div>
+<span class="text-xs text-gray-600 dark:text-gray-300 truncate">Alimentação</span>
+</div>
+<span class="text-xs font-bold text-slate-900 dark:text-white">15%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-bold text-slate-800 dark:text-white text-sm">Transações Recentes</h3>
+<button class="text-xs text-primary hover:text-primary-dark">Ver todas</button>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-3 shadow-sm flex items-center gap-3 active:scale-[0.99] transition-transform">
+<div class="size-10 rounded-lg bg-yellow-100 dark:bg-yellow-900/20 flex items-center justify-center text-primary-dark dark:text-primary shrink-0">
+<span class="material-symbols-outlined text-xl">local_gas_station</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Posto Graal</p>
+<span class="text-sm font-bold text-slate-900 dark:text-white">- R$ 1.200,00</span>
+</div>
+<div class="flex justify-between items-center mt-0.5">
+<p class="text-xs text-gray-500 dark:text-gray-400">Diesel S10 • 200L</p>
+<p class="text-[10px] text-gray-400">12 Out, 14:30</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-3 shadow-sm flex items-center gap-3 active:scale-[0.99] transition-transform">
+<div class="size-10 rounded-lg bg-red-100 dark:bg-red-900/20 flex items-center justify-center text-red-600 dark:text-red-400 shrink-0">
+<span class="material-symbols-outlined text-xl">build</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Oficina Central</p>
+<span class="text-sm font-bold text-slate-900 dark:text-white">- R$ 450,00</span>
+</div>
+<div class="flex justify-between items-center mt-0.5">
+<p class="text-xs text-gray-500 dark:text-gray-400">Troca de Óleo</p>
+<p class="text-[10px] text-gray-400">11 Out, 09:15</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-3 shadow-sm flex items-center gap-3 active:scale-[0.99] transition-transform">
+<div class="size-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+<span class="material-symbols-outlined text-xl">restaurant</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Restaurante da Serra</p>
+<span class="text-sm font-bold text-slate-900 dark:text-white">- R$ 35,90</span>
+</div>
+<div class="flex justify-between items-center mt-0.5">
+<p class="text-xs text-gray-500 dark:text-gray-400">Almoço Motorista</p>
+<p class="text-[10px] text-gray-400">12 Out, 12:00</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-3 shadow-sm flex items-center gap-3 active:scale-[0.99] transition-transform">
+<div class="size-10 rounded-lg bg-gray-100 dark:bg-gray-800/50 flex items-center justify-center text-gray-600 dark:text-gray-400 shrink-0">
+<span class="material-symbols-outlined text-xl">add_road</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Pedágio BR-116</p>
+<span class="text-sm font-bold text-slate-900 dark:text-white">- R$ 12,50</span>
+</div>
+<div class="flex justify-between items-center mt-0.5">
+<p class="text-xs text-gray-500 dark:text-gray-400">Tarifa Básica</p>
+<p class="text-[10px] text-gray-400">12 Out, 16:45</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-8"></div>
+</main>
+<div class="fixed bottom-24 right-4 z-30">
+<button class="bg-primary hover:bg-primary-dark text-slate-900 rounded-2xl size-14 flex items-center justify-center shadow-lg hover:shadow-xl transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-3xl font-bold">add_card</span>
+</button>
+</div>
+<nav class="fixed bottom-0 w-full bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 h-20 pb-4 z-40">
+<div class="grid grid-cols-4 h-full max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors gap-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors gap-1" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="text-[10px] font-medium">Checklists</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary transition-colors gap-1" href="#">
+<span class="material-symbols-outlined filled">local_shipping</span>
+<span class="text-[10px] font-medium">Viagens</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors gap-1" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</a>
+</div>
+</nav>
+
+</body></html>

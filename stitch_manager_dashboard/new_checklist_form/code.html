@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nova Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#222210",
+                        "surface-dark": "#343418", // Slightly lighter background for inputs
+                        "border-dark": "#494922",   // Border color
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>/* Custom scrollbar for dark mode */
+.dark ::-webkit-scrollbar {
+    width: 8px
+    }
+.dark ::-webkit-scrollbar-track {
+    background: #222210
+    }
+.dark ::-webkit-scrollbar-thumb {
+    background: #494922;
+    border-radius: 4px
+    }
+/* Remove default appearance for select to style it properly */
+select {
+    appearance: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDOyxtUadSVds8xaVjP1vgu6Vr61WIN-BAZGUMC7b4PijpMtzH9zBUosf8e45FXTz3WgsJDFdvpNUa-BfJZNR9ayUDmpuu-Yn7JIB12BqlIIFfNrRrygcSyduQg2ET6JB_jIrG6v3-ANBcdfLcZCvjbsCTqfdBf_j9kPRzZfdbrirYXJLHC0wGSLiJHLfSIXYt2IAt6DHCYo7JKlltGQ1tto_nGrdoQdwUy5mOR5kz70H8xnJOrNNSjxV0486UtHtzVqHtQfneHTqs);
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em
+    }
+/* Toggle Switch styling */
+.toggle-checkbox:checked {
+    right: 0;
+    border-color: #f4f425
+    }
+.toggle-checkbox:checked + .toggle-label {
+    background-color: #f4f425
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen flex flex-col overflow-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between p-4 pb-2 bg-background-light dark:bg-background-dark sticky top-0 z-20">
+<button class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Nova Checklist</h2>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto px-4 pb-24">
+<!-- Section: Details -->
+<div class="mt-6 mb-8">
+<h3 class="text-slate-500 dark:text-[#cbcb90] text-sm font-semibold uppercase tracking-wider mb-4 px-1">Detalhes da Tarefa</h3>
+<!-- Title Input -->
+<div class="mb-5 group">
+<label class="block text-slate-700 dark:text-white text-base font-medium leading-normal pb-2">Título da Checklist</label>
+<input class="w-full rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark px-4 py-3.5 text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#8a8a60] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" placeholder="Ex: Inspeção de Pneus" type="text"/>
+</div>
+<!-- Instructions Textarea -->
+<div class="mb-5">
+<label class="block text-slate-700 dark:text-white text-base font-medium leading-normal pb-2">Instruções</label>
+<textarea class="w-full min-h-[120px] rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark px-4 py-3 text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#8a8a60] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all resize-none" placeholder="Descreva o que deve ser verificado pelo motorista..."></textarea>
+<div class="text-right text-xs text-slate-400 dark:text-[#686831] mt-1">0/200 caracteres</div>
+</div>
+</div>
+<!-- Section: Assignment -->
+<div class="mb-8">
+<h3 class="text-slate-500 dark:text-[#cbcb90] text-sm font-semibold uppercase tracking-wider mb-4 px-1">Atribuição</h3>
+<!-- Driver Selector -->
+<div class="mb-5">
+<label class="block text-slate-700 dark:text-white text-base font-medium leading-normal pb-2">Motoristas</label>
+<div class="relative">
+<select class="w-full appearance-none rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark px-4 py-3.5 pr-10 text-base text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all cursor-pointer">
+<option disabled="" selected="" value="">Selecionar motoristas...</option>
+<option value="1">Todos os Motoristas</option>
+<option value="2">Turno da Manhã</option>
+</select>
+</div>
+<!-- Selected Chips -->
+<div class="flex flex-wrap gap-2 mt-3">
+<div class="flex h-8 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-border-dark pl-2 pr-3 animate-fade-in">
+<span class="material-symbols-outlined text-slate-600 dark:text-[#cbcb90] text-[18px]">person</span>
+<p class="text-slate-800 dark:text-white text-sm font-medium">João Silva</p>
+<button class="ml-1 text-slate-500 dark:text-[#cbcb90] hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="flex h-8 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-border-dark pl-2 pr-3">
+<span class="material-symbols-outlined text-slate-600 dark:text-[#cbcb90] text-[18px]">person</span>
+<p class="text-slate-800 dark:text-white text-sm font-medium">Carlos Souza</p>
+<button class="ml-1 text-slate-500 dark:text-[#cbcb90] hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Truck Selector -->
+<div class="mb-5">
+<label class="block text-slate-700 dark:text-white text-base font-medium leading-normal pb-2">Caminhão / Veículo</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 dark:text-[#8a8a60]">local_shipping</span>
+</div>
+<select class="w-full appearance-none rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark pl-10 pr-10 py-3.5 text-base text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all cursor-pointer">
+<option disabled="" selected="" value="">Selecione um veículo...</option>
+<option value="v1">Volvo FH 540 - ABC-1234</option>
+<option value="v2">Scania R 450 - DEF-5678</option>
+<option value="v3">Mercedes Actros - GHI-9012</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Section: Scheduling & Rules -->
+<div class="mb-8">
+<h3 class="text-slate-500 dark:text-[#cbcb90] text-sm font-semibold uppercase tracking-wider mb-4 px-1">Agendamento e Regras</h3>
+<!-- Date/Time Picker Mockup -->
+<div class="mb-5">
+<label class="block text-slate-700 dark:text-white text-base font-medium leading-normal pb-2">Data e Hora</label>
+<div class="grid grid-cols-2 gap-3">
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark px-3 py-3.5 text-base text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none [color-scheme:dark]" type="date" value="2023-10-27"/>
+</div>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark px-3 py-3.5 text-base text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none [color-scheme:dark]" type="time" value="14:00"/>
+</div>
+</div>
+</div>
+<!-- Toggle Switch -->
+<div class="flex items-center justify-between rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark p-4">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-[#494922]/50 text-slate-600 dark:text-primary">
+<span class="material-symbols-outlined">add_a_photo</span>
+</div>
+<div class="flex flex-col">
+<span class="text-base font-medium text-slate-900 dark:text-white">Exigir Fotos</span>
+<span class="text-sm text-slate-500 dark:text-[#cbcb90]">Obrigatório anexar evidência</span>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-300 dark:border-surface-dark appearance-none cursor-pointer transition-all duration-300" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-[#494922] cursor-pointer transition-colors duration-300" for="toggle"></label>
+</div>
+</div>
+</div>
+<!-- Bottom Spacer to ensure content isn't hidden by fixed button -->
+<div class="h-8"></div>
+</main>
+<!-- Floating Bottom Action Button -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark dark:to-transparent pt-8 z-10">
+<button class="w-full rounded-xl bg-primary h-14 text-background-dark text-base font-bold shadow-lg shadow-yellow-900/20 active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calendar_month</span>
+            Salvar e Agendar
+        </button>
+</div>
+</body></html>
